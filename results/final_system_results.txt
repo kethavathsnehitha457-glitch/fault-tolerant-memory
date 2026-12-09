@@ -1,0 +1,223 @@
+============================================================
+        SELF-TESTING AND FAULT-TOLERANT MEMORY SYSTEM
+              USING SECDED ECC AND BIST
+============================================================
+
+Developer       : Kethavath Snehitha
+Institution     : IIT Patna
+Department      : Electronics and Communication Engineering
+HDL             : Verilog
+Simulator       : Icarus Verilog
+Platform        : EDA Playground
+
+============================================================
+1. SYSTEM SPECIFICATIONS
+============================================================
+
+Memory locations       : 16
+Address width          : 4 bits
+Original data width    : 8 bits
+Encoded data width     : 13 bits
+Total memory capacity  : 208 bits
+User data capacity     : 128 bits
+ECC storage overhead   : 80 bits
+Simulation frequency   : 100 MHz
+Error correction       : Single-bit error correction
+Error detection        : Double-bit error detection
+BIST patterns          : 00, FF, AA, 55
+BIST comparisons/run   : 64
+
+============================================================
+2. IMPLEMENTED HARDWARE MODULES
+============================================================
+
+1. ECC Encoder
+2. ECC Decoder
+3. Memory Array
+4. Fault Injector
+5. BIST Controller
+6. Top-Level Fault-Tolerant Memory System
+
+============================================================
+3. FINAL SYSTEM SIMULATION RESULTS
+============================================================
+
+TEST 1: Normal Memory Operation
+Addr=3 Data=b2 Expected=b2
+Syndrome=0 Single=0 Double=0
+RESULT: PASSED
+
+------------------------------------------------------------
+
+TEST 2: Multiple Memory Addresses
+
+Addr=7 Data=aa Expected=aa
+Syndrome=0 Single=0 Double=0
+RESULT: PASSED
+
+Addr=15 Data=55 Expected=55
+Syndrome=0 Single=0 Double=0
+RESULT: PASSED
+
+------------------------------------------------------------
+
+TEST 3: Single Bit Error Correction
+Addr=3 Data=b2 Expected=b2
+Syndrome=7 Single=1 Double=0
+RESULT: PASSED
+
+------------------------------------------------------------
+
+TEST 4: Hamming Parity Error
+Addr=3 Data=b2 Expected=b2
+Syndrome=1 Single=1 Double=0
+RESULT: PASSED
+
+------------------------------------------------------------
+
+TEST 5: Overall Parity Error
+Addr=3 Data=b2 Expected=b2
+Syndrome=0 Single=1 Double=0
+RESULT: PASSED
+
+------------------------------------------------------------
+
+TEST 6: Double Bit Error Detection
+Addr=3 Data=b1 Expected=b2
+Syndrome=6 Single=0 Double=1
+RESULT: PASSED
+
+Note:
+Double-bit corruption was successfully detected.
+SECDED does not correct double-bit errors.
+The returned data must not be treated as valid.
+
+------------------------------------------------------------
+
+TEST 7: Fault Injection Disabled
+Addr=3 Data=b2 Expected=b2
+Syndrome=0 Single=0 Double=0
+RESULT: PASSED
+
+------------------------------------------------------------
+
+TEST 8: Healthy Memory BIST
+BIST Done=1 Fail=0 Count=64
+RESULT: PASSED
+
+------------------------------------------------------------
+
+TEST 9: BIST With Single Bit Fault
+BIST Done=1 Fail=1 Count=64
+RESULT: PASSED
+
+------------------------------------------------------------
+
+TEST 10: BIST With Double Bit Fault
+BIST Done=1 Fail=1 Count=64
+RESULT: PASSED
+
+------------------------------------------------------------
+
+TEST 11: Normal Operation After BIST
+Addr=3 Data=c7 Expected=c7
+Syndrome=0 Single=0 Double=0
+RESULT: PASSED
+
+============================================================
+4. FINAL VERIFICATION SUMMARY
+============================================================
+
+Number of test scenarios       : 11
+Total verification checks      : 12
+Passed                         : 12
+Failed                         : 0
+Functional test pass rate      : 100%
+Total integrated BIST runs     : 3
+Total BIST comparisons         : 192
+Total simulation duration      : 6100 ns
+
+FINAL SYSTEM STATUS: PASSED
+
+============================================================
+5. INDIVIDUAL MODULE VERIFICATION
+============================================================
+
+ECC Encoder       : 5 input patterns verified
+ECC Decoder       : 5 passed, 0 failed
+Memory Array      : 6 passed, 0 failed
+Fault Injector    : 7 passed, 0 failed
+BIST Controller   : 4 passed, 0 failed
+Integrated System : 12 passed, 0 failed
+
+============================================================
+6. VERIFIED FUNCTIONALITIES
+============================================================
+
+- Synchronous memory read and write operations.
+- Multiple memory address access.
+- SECDED Hamming code encoding and decoding.
+- Single-bit error correction.
+- Double-bit error detection.
+- Hamming parity error correction.
+- Overall parity error correction.
+- Configurable fault injection.
+- FSM-based automatic memory self-testing.
+- Sticky BIST failure indication.
+- Automatic switching between normal and BIST modes.
+- Normal memory operation after BIST completion.
+
+============================================================
+7. SIMULATION WARNINGS
+============================================================
+
+The ECC encoder and decoder modules generated warnings
+because their time units were not explicitly specified.
+
+These warnings did not affect the observed functional
+simulation results.
+
+Recommended correction:
+Add the following directive to both modules:
+
+`timescale 1ns/1ps
+
+============================================================
+8. CURRENT LIMITATIONS
+============================================================
+
+- Verification has been performed using RTL simulation.
+- Physical FPGA implementation is pending.
+- RTL synthesis and resource utilization analysis are pending.
+- Exhaustive ECC verification is pending.
+- BIST overwrites existing memory contents.
+- Fault injection simulates read-data corruption.
+- Physical memory cell repair is not implemented.
+- Memory scrubbing is not implemented.
+- Errors involving more than two bits are not guaranteed
+  to be correctly classified.
+
+============================================================
+9. CONCLUSION
+============================================================
+
+The self-testing and fault-tolerant memory system was
+successfully designed and implemented using Verilog HDL.
+
+All six hardware modules were integrated and functionally
+verified using Icarus Verilog.
+
+The system demonstrated single-bit error correction,
+double-bit error detection, configurable fault injection,
+and automatic memory self-testing.
+
+All 12 integrated functional verification checks passed
+with zero failures.
+
+The current results establish a functional RTL prototype
+of an ECC-protected memory system with built-in self-test
+capabilities.
+
+============================================================
+                    END OF RESULTS
+============================================================

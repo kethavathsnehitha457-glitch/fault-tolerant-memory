@@ -1,0 +1,177 @@
+============================================================
+         MEMORY OVERHEAD AND PERFORMANCE ANALYSIS
+============================================================
+
+Project     : Self-Testing and Fault-Tolerant Memory System
+Developer   : Kethavath Snehitha
+Institution : IIT Patna
+HDL         : Verilog
+
+============================================================
+1. MEMORY SPECIFICATIONS
+============================================================
+
+Memory depth           : 16 locations
+Address width          : 4 bits
+Original data width    : 8 bits
+Encoded data width     : 13 bits
+Hamming parity bits    : 4
+Overall parity bits    : 1
+
+============================================================
+2. MEMORY OVERHEAD ANALYSIS
+============================================================
+
+Original memory capacity:
+
+16 x 8 = 128 bits
+
+ECC-protected memory capacity:
+
+16 x 13 = 208 bits
+
+Additional storage:
+
+208 - 128 = 80 bits
+
+Memory overhead:
+
+(80 / 128) x 100 = 62.5%
+
+Storage efficiency:
+
+(128 / 208) x 100 = 61.54%
+
+Parity storage percentage:
+
+(80 / 208) x 100 = 38.46%
+
+============================================================
+3. CLOCK SPECIFICATIONS
+============================================================
+
+Clock half period : 5 ns
+Clock period      : 10 ns
+Clock frequency   : 100 MHz
+
+The clock frequency represents the simulation setting,
+not the maximum achievable hardware frequency.
+
+============================================================
+4. MEMORY ACCESS ANALYSIS
+============================================================
+
+Memory write access : 1 clock cycle
+Memory read access  : 1 clock cycle
+
+ECC encoding        : Combinational logic
+Fault injection     : Combinational logic
+ECC decoding        : Combinational logic
+
+The ECC data path introduces no additional registered
+pipeline stages.
+
+Physical propagation delays must be established through
+hardware timing analysis.
+
+============================================================
+5. BIST PERFORMANCE ANALYSIS
+============================================================
+
+Number of memory locations : 16
+Number of test patterns    : 4
+
+Test patterns:
+
+00, FF, AA, 55
+
+Clock cycles per comparison:
+
+WRITE = 1 cycle
+READ  = 1 cycle
+CHECK = 1 cycle
+
+Total = 3 cycles
+
+Total comparisons:
+
+16 x 4 = 64
+
+Total memory accesses:
+
+64 writes + 64 reads = 128 accesses
+
+Total active BIST cycles:
+
+64 x 3 = 192 cycles
+
+Active BIST execution time:
+
+192 x 10 ns = 1920 ns
+
+Active BIST execution time = 1.92 microseconds
+
+This calculation excludes external start synchronization
+and idle intervals.
+
+============================================================
+6. FUNCTIONAL VERIFICATION SUMMARY
+============================================================
+
+Integrated system verification:
+
+Total checks : 12
+Passed       : 12
+Failed       : 0
+
+Exhaustive ECC verification:
+
+No-error cases          : 256
+Single-bit error cases  : 3328
+Double-bit error cases  : 19968
+
+Total cases  : 23552
+Passed       : 23552
+Failed       : 0
+Pass rate    : 100%
+
+============================================================
+7. PERFORMANCE LIMITATIONS
+============================================================
+
+- Analysis is based on the implemented RTL architecture
+  and simulation clock configuration.
+
+- Maximum hardware clock frequency is not yet measured.
+
+- Physical propagation delay is not yet measured.
+
+- FPGA LUT and flip-flop utilization are pending synthesis.
+
+- Power consumption has not been measured.
+
+- Memory overhead represents logical storage overhead,
+  not total physical chip area overhead.
+
+- BIST is destructive and overwrites stored user data.
+
+============================================================
+8. CONCLUSION
+============================================================
+
+The implemented SECDED memory architecture provides
+single-bit error correction and double-bit error detection
+with a logical storage overhead of 62.5%.
+
+The system achieves a storage efficiency of 61.54%.
+
+At the simulated clock frequency of 100 MHz, the active
+BIST operation requires 192 clock cycles, corresponding
+to an execution time of 1.92 microseconds.
+
+The architecture has successfully passed 23552 exhaustive
+ECC verification cases and 12 integrated system checks.
+
+============================================================
+                    END OF ANALYSIS
+============================================================

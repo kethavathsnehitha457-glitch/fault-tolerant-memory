@@ -1,0 +1,32 @@
+# Read all RTL design files
+
+read_verilog rtl/ecc_encoder.v
+read_verilog rtl/ecc_decoder.v
+read_verilog rtl/memory_array.v
+read_verilog rtl/fault_injector.v
+read_verilog rtl/bist_controller.v
+read_verilog rtl/fault_tolerant_memory.v
+
+# Identify the top-level module
+
+hierarchy -check -top fault_tolerant_memory
+
+# Perform RTL synthesis
+
+synth -top fault_tolerant_memory
+
+# Check the synthesized design
+
+check
+
+# Display hardware resource statistics
+
+stat
+
+# Generate synthesized Verilog netlist
+
+write_verilog synthesis/synthesized_netlist.v
+
+# Generate JSON netlist
+
+write_json synthesis/synthesized_netlist.json

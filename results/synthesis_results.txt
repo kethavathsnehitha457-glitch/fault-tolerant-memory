@@ -1,0 +1,156 @@
+============================================================
+                 RTL SYNTHESIS RESULTS
+============================================================
+
+Project     : Self-Testing and Fault-Tolerant Memory System
+Developer   : Kethavath Snehitha
+Institution : IIT Patna
+HDL         : Verilog
+Tool        : Yosys 0.37
+Platform    : EDA Playground
+
+============================================================
+1. SYNTHESIS STATUS
+============================================================
+
+Top-level module : fault_tolerant_memory
+RTL modules      : 6
+Synthesis status : Successful netlist generation
+
+Generated files:
+
+- synthesized_netlist.v
+- synthesized_netlist.json
+
+Resource statistics were extracted directly from the
+generated JSON synthesis netlist.
+
+============================================================
+2. MODULE-WISE RESOURCE UTILIZATION
+============================================================
+
+ECC Encoder             : 26 cells
+ECC Decoder             : 171 cells
+Memory Array            : 456 cells
+Fault Injector          : 26 cells
+BIST Controller         : 120 cells
+Top-Level Logic         : 14 cells
+
+Total Hardware Cells    : 813
+
+Module instances are excluded from the primitive cell
+total to avoid double counting.
+
+============================================================
+3. DETAILED HARDWARE CELL DISTRIBUTION
+============================================================
+
+Multiplexers                  : 263
+D Flip-Flops with Enable      : 221
+D Flip-Flops with Reset/Enable: 19
+AND-NOT Gates                 : 86
+OR Gates                      : 74
+XOR Gates                     : 65
+XNOR Gates                    : 25
+OR-NOT Gates                  : 25
+NOT Gates                     : 13
+NAND Gates                    : 10
+AND Gates                     : 7
+NOR Gates                     : 5
+
+Total Flip-Flops              : 240
+Total Multiplexers            : 263
+Other Logic Gates             : 310
+
+Total Hardware Cells          : 813
+
+============================================================
+4. REGISTER UTILIZATION
+============================================================
+
+Memory storage registers:
+
+16 x 13 = 208 flip-flops
+
+Memory output register:
+
+13 flip-flops
+
+Total memory array registers:
+
+208 + 13 = 221 flip-flops
+
+BIST controller:
+
+19 flip-flops
+
+Total register utilization:
+
+221 + 19 = 240 flip-flops
+
+============================================================
+5. FUNCTIONAL VERIFICATION SUMMARY
+============================================================
+
+Exhaustive ECC tests:
+
+No-error cases          : 256
+Single-bit error cases  : 3328
+Double-bit error cases  : 19968
+
+Total Tests             : 23552
+Passed                  : 23552
+Failed                  : 0
+
+Integrated system verification:
+
+Passed                  : 12
+Failed                  : 0
+
+============================================================
+6. PERFORMANCE SUMMARY
+============================================================
+
+Simulated Clock Frequency : 100 MHz
+Memory Depth              : 16 locations
+Original Data Width       : 8 bits
+Encoded Data Width        : 13 bits
+Original Memory Capacity  : 128 bits
+Encoded Memory Capacity   : 208 bits
+ECC Storage Overhead      : 62.5%
+Storage Efficiency        : 61.54%
+BIST Comparisons          : 64
+Active BIST Clock Cycles  : 192
+Active BIST Duration      : 1.92 microseconds
+
+============================================================
+7. LIMITATIONS
+============================================================
+
+- Resource counts represent generic Yosys synthesis.
+- FPGA-specific LUT utilization is not measured.
+- Physical chip area is not measured.
+- Maximum operating frequency is not measured.
+- Power consumption is not measured.
+- Physical FPGA deployment has not been performed.
+- Post-synthesis functional verification is pending.
+- BIST overwrites existing memory contents.
+
+============================================================
+8. CONCLUSION
+============================================================
+
+The fault-tolerant memory RTL design was synthesized
+using Yosys 0.37.
+
+The synthesized architecture consists of 813 generic
+hardware cells, including 240 flip-flops and 263
+multiplexers.
+
+The design integrates SECDED error correction,
+double-bit error detection, programmable fault
+injection and built-in self-test functionality.
+
+============================================================
+                    END OF REPORT
+============================================================
